@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shirohan-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiShirohan",
+  "ontologySha256": "a5f3edb23e2f63f3b7d8d336cffcb3982ee2ced100d2143231de28114a69c430",
+  "ontologyMetadataSha256": "0aca771116e23236a56395b1dd159e720c6a0c6a0b2c0641f2e71a45128dc899",
+  "sdkTreeSha256": "9db483f06117b993a897dc6b3978c7ae54bb4eaf1c6c93e5bf5c6ba7d4f9d309",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "dc74331f7fdefcbcca93dd97900e7914f64837c8d91bed66cd38341212934300"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fa8554f11ff6215f7aa40e69787288e0540e7c340d390719a04003f09dc6d226"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fe0417f90ed4c86cbd924074823e985fbe7c6cf85f5feabdd52a4e8df18af8e1"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGarmentMockup.ts",
+      "sha256": "36ab94e3dd43f8d1d084d582544aca8008c6e273c6cbcea1937b53eb99aa3a96"
+    },
+    {
+      "path": "sdk/ontology/actions/exportRasterPlate.ts",
+      "sha256": "46779e52924cb19e273bf45950b91d2fdeb44a13201c8ed9b252438d3b10ccd9"
+    },
+    {
+      "path": "sdk/ontology/actions/planPlateJob.ts",
+      "sha256": "fa9045124a857a4c8153023e6c25d65085d9d15dfd6b12b026ecd0b93f52dcdf"
+    },
+    {
+      "path": "sdk/ontology/actions/registerArtworkDesign.ts",
+      "sha256": "346d1427c10fd21e6dcbf1a346be63e3cba0ada1d13b7a8410cb23cf3226a978"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyPlateJob.ts",
+      "sha256": "4cdcda6a013019e8aba5da95deced250ea36c8541d81f4a3a3648757086b7a59"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0f5fa66be318f396e5908d1224e664b4d1ad90d9ee002fb65abffb5b125d8d5e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7567b0e1ca32f4176e6c69ea708e238cc53eb3fbe1c44a884619b427dea95c04"
+    },
+    {
+      "path": "sdk/ontology/objects/ArtworkDesign.ts",
+      "sha256": "550c2c69cb2a7599f3d377ec079c39fce26a9b3daf9d83c2b5d23da78b1dacf9"
+    },
+    {
+      "path": "sdk/ontology/objects/GarmentMockup.ts",
+      "sha256": "500382429973964754bdc2eb5cada757b763949d747f4027380e88c5c413b9c1"
+    },
+    {
+      "path": "sdk/ontology/objects/PlateJob.ts",
+      "sha256": "91559344c2f3eea50b3452f21840b7932a865346ff1aa993a3487e554820bf52"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintFinding.ts",
+      "sha256": "f93d3514d02029dad0dcce5d3357255c7a9e99c6e8019e1dce48a4eea6c6baba"
+    },
+    {
+      "path": "sdk/ontology/objects/RasterExport.ts",
+      "sha256": "5e2c95795f23e6fb3d19d5c9afdda6cc8c2edd0c623fef3f19046788a7203821"
+    },
+    {
+      "path": "sdk/ontology/objects/SeparationPlate.ts",
+      "sha256": "5ced5f7e4c464cdcdec7985391e0da7b5bffef34aeda4f0f37f66dcdaf90add2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

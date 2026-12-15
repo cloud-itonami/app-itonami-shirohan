@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-shirohan
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.shirohanplateengine.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-shirohan")
+  (:iri-base "https://itonami.cloud/ns/shirohan-plate-engine#")
+
+  (class :shirohan-plate-engine/ArtworkDesign
+    (:extends [:kotoba/Resource])
+    (:implements [:shirohan-plate-engine/DomainGovernedArtifact])
+    (:primary-key :shirohan-plate-engine/entityId)
+    (:required [:shirohan-plate-engine/entityId :shirohan-plate-engine/sourceFormat :shirohan-plate-engine/colorCount :shirohan-plate-engine/printWidthMm])
+    (:invariant "A PlateJob with status 'verified' must have findingCount equal to zero and all contained SeparationPlates must have isWhiteBase correctly se")
+    (:meaning "Enforces that white-base plates are always generated with choke erosion applied and that no plate job can be verified while unresolved findi"))
+
+  (class :shirohan-plate-engine/PlateJob
+    (:extends [:kotoba/Resource])
+    (:implements [:shirohan-plate-engine/DomainGovernedArtifact])
+    (:primary-key :shirohan-plate-engine/entityId)
+    (:required [:shirohan-plate-engine/entityId :shirohan-plate-engine/chokeMm :shirohan-plate-engine/status :shirohan-plate-engine/findingCount :shirohan-plate-engine/generatedAt])
+    (:invariant "chokeMm must be >= 0.0 and < 5.0; erosion must preserve topology of enclosed regions.")
+    (:meaning "Guarantees that choke values are non-negative and that erosion is applied as morphological opening rather than uniform scaling."))
+
+  (class :shirohan-plate-engine/SeparationPlate
+    (:extends [:kotoba/Resource])
+    (:implements [:shirohan-plate-engine/DomainGovernedArtifact])
+    (:primary-key :shirohan-plate-engine/entityId)
+    (:required [:shirohan-plate-engine/entityId :shirohan-plate-engine/plateLabel :shirohan-plate-engine/plateIndex :shirohan-plate-engine/outputFilename :shirohan-plate-engine/isWhiteBase])
+    (:invariant "The SeparationPlate with isWhiteBase=true must have plateIndex=0; all other plates must have plateIndex > 0.")
+    (:meaning "Ensures plates are ordered by plateIndex with the white base always at index zero for correct print sequencing."))
+
+  (class :shirohan-plate-engine/PrintFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:shirohan-plate-engine/DomainGovernedArtifact])
+    (:primary-key :shirohan-plate-engine/entityId)
+    (:required [:shirohan-plate-engine/entityId :shirohan-plate-engine/severity :shirohan-plate-engine/message :shirohan-plate-engine/relatedPlateIndex :shirohan-plate-engine/detectedAt])
+    (:invariant "For a given ArtworkDesign and PlateJob parameter set, the generated SeparationPlate outputs must be byte-identical across invocations.")
+    (:meaning "Guarantees that identical artwork inputs with identical parameters always produce identical plate outputs (no randomness, no network calls)."))
+
+  (class :shirohan-plate-engine/GarmentMockup
+    (:extends [:kotoba/Resource])
+    (:implements [:shirohan-plate-engine/DomainGovernedArtifact])
+    (:primary-key :shirohan-plate-engine/entityId)
+    (:required [:shirohan-plate-engine/entityId :shirohan-plate-engine/garmentType :shirohan-plate-engine/mockupWidthPx :shirohan-plate-engine/isApproved :shirohan-plate-engine/renderedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A visual mockup of the printed design on a garment (T-shirt, etc.) for preview purposes."))
+
+  (class :shirohan-plate-engine/RasterExport
+    (:extends [:kotoba/Resource])
+    (:implements [:shirohan-plate-engine/DomainGovernedArtifact])
+    (:primary-key :shirohan-plate-engine/entityId)
+    (:required [:shirohan-plate-engine/entityId :shirohan-plate-engine/dpi :shirohan-plate-engine/outputFormat :shirohan-plate-engine/pixelWidth :shirohan-plate-engine/exportedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A rasterized bitmap export of a plate or artwork for downstream raster processing or proofing."))
+
+  (relation :shirohan-plate-engine/artworkDesignHasPlateJob
+    (:from :shirohan-plate-engine/ArtworkDesign)
+    (:to :shirohan-plate-engine/PlateJob)
+    (:foreign-key :shirohan-plate-engine/entityId))
+
+  (relation :shirohan-plate-engine/plateJobContainsSeparationPlate
+    (:from :shirohan-plate-engine/PlateJob)
+    (:to :shirohan-plate-engine/SeparationPlate)
+    (:foreign-key :shirohan-plate-engine/entityId))
+
+  (relation :shirohan-plate-engine/plateJobHasPrintFinding
+    (:from :shirohan-plate-engine/PlateJob)
+    (:to :shirohan-plate-engine/PrintFinding)
+    (:foreign-key :shirohan-plate-engine/entityId))
+
+  (relation :shirohan-plate-engine/separationPlateHasRasterExport
+    (:from :shirohan-plate-engine/SeparationPlate)
+    (:to :shirohan-plate-engine/RasterExport)
+    (:foreign-key :shirohan-plate-engine/entityId))
+
+  (relation :shirohan-plate-engine/artworkDesignHasGarmentMockup
+    (:from :shirohan-plate-engine/ArtworkDesign)
+    (:to :shirohan-plate-engine/GarmentMockup)
+    (:foreign-key :shirohan-plate-engine/entityId))
+
+  (action :shirohan-plate-engine/plan-plate-job
+    (:target :shirohan-plate-engine/PlateJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new plate job by decomposing the source artwork into white-base, knockout, and spot-color plates with choke and registration parameters."))
+
+  (action :shirohan-plate-engine/verify-plate-job
+    (:target :shirohan-plate-engine/PlateJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs deterministic verification checks on a completed plate job to confirm all findings are resolved and plates are print-ready."))
+
+  (action :shirohan-plate-engine/approve-garment-mockup
+    (:target :shirohan-plate-engine/GarmentMockup)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a garment mockup as approved for production use."))
+
+  (action :shirohan-plate-engine/export-raster-plate
+    (:target :shirohan-plate-engine/RasterExport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates a rasterized bitmap export of a separation plate at the specified DPI for proofing or downstream processing."))
+
+  (action :shirohan-plate-engine/register-artwork-design
+    (:target :shirohan-plate-engine/ArtworkDesign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new vector artwork source file into the ontology for plate generation."))
+
+)
