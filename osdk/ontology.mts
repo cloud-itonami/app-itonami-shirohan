@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,95 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-shirohan under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objArtworkDesign = defineObject({
   apiName: "ArtworkDesign",
-  displayName: "Artwork Design (Zuan)",
-  pluralDisplayName: "Artwork Design (Zuan)s",
-  description: "A vector artwork source file (SVG or similar) that serves as the input for plate generation.",
+  displayName: "Artwork Design",
+  pluralDisplayName: "Artwork Designs",
+  description: "A registered vector artwork design (SVG) intended for garment decoration printing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    designName: str(),
     sourceFormat: str(),
-    colorCount: int(),
-    printWidthMm: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPlateJob = defineObject({
-  apiName: "PlateJob",
-  displayName: "Plate Job (Han)",
-  pluralDisplayName: "Plate Job (Han)s",
-  description: "A planning job that orchestrates the decomposition of an artwork into separable plates.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    chokeMm: dbl(),
-    status: str(),
-    findingCount: int(),
-    generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -127,9 +152,9 @@ export const objPlateJob = defineObject({
 
 export const objSeparationPlate = defineObject({
   apiName: "SeparationPlate",
-  displayName: "Separation Plate (Han-ban)",
-  pluralDisplayName: "Separation Plate (Han-ban)s",
-  description: "An individual output plate (white base, knockout, or spot-color) derived from a plate job.",
+  displayName: "Separation Plate",
+  pluralDisplayName: "Separation Plates",
+  description: "A single-color separation plate derived from an artwork design for screen printing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -137,35 +162,43 @@ export const objSeparationPlate = defineObject({
     entityId: str(),
     plateLabel: str(),
     plateIndex: int(),
-    outputFilename: str(),
+    inkColorHex: str(),
     isWhiteBase: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    generatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objPrintFinding = defineObject({
-  apiName: "PrintFinding",
-  displayName: "Print Finding (Hatto)",
-  pluralDisplayName: "Print Finding (Hatto)s",
-  description: "A pre-print issue or warning detected during plate generation that should be resolved before printing.",
+export const objPlateJob = defineObject({
+  apiName: "PlateJob",
+  displayName: "Plate Job",
+  pluralDisplayName: "Plate Jobs",
+  description: "A planned plate job that orchestrates the full separation plate generation pipeline for an artwork design.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    severity: str(),
-    message: str(),
-    relatedPlateIndex: int(),
-    detectedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    chokeMm: dbl(),
+    printWidthMm: dbl(),
+    status: str(),
+    plannedAt: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -173,22 +206,25 @@ export const objPrintFinding = defineObject({
 
 export const objGarmentMockup = defineObject({
   apiName: "GarmentMockup",
-  displayName: "Garment Mockup (Zasso)",
-  pluralDisplayName: "Garment Mockup (Zasso)s",
-  description: "A visual mockup of the printed design on a garment (T-shirt, etc.) for preview purposes.",
+  displayName: "Garment Mockup",
+  pluralDisplayName: "Garment Mockups",
+  description: "A visual mockup of the printed design on a garment (e.g., T-shirt) for preview purposes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     garmentType: str(),
-    mockupWidthPx: int(),
+    mockupFilePath: str(),
+    generatedAt: ts(),
     isApproved: bool(),
-    renderedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -196,29 +232,57 @@ export const objGarmentMockup = defineObject({
 
 export const objRasterExport = defineObject({
   apiName: "RasterExport",
-  displayName: "Raster Export (Rastera)",
-  pluralDisplayName: "Raster Export (Rastera)s",
-  description: "A rasterized bitmap export of a plate or artwork for downstream raster processing or proofing.",
+  displayName: "Raster Export",
+  pluralDisplayName: "Raster Exports",
+  description: "A rasterized export of separation plates for production-ready output.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    exportFormat: str(),
     dpi: int(),
-    outputFormat: str(),
-    pixelWidth: int(),
     exportedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkArtworkDesignHasPlateJob = defineLink({
-  apiName: "artworkDesignHasPlateJob",
+export const objPrintFinding = defineObject({
+  apiName: "PrintFinding",
+  displayName: "Print Finding",
+  pluralDisplayName: "Print Findings",
+  description: "A diagnostic finding identified during plate planning that indicates a potential print issue.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    findingLabel: str(),
+    severity: str(),
+    detectedAt: ts(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkDesignHasPlateJob = defineLink({
+  apiName: "designHasPlateJob",
   one: {
     object: objArtworkDesign,
     metadata: {
@@ -231,17 +295,17 @@ export const linkArtworkDesignHasPlateJob = defineLink({
   toMany: {
     object: objPlateJob,
     metadata: {
-      apiName: "sourceArtwork",
-      displayName: "sourceArtwork",
-      pluralDisplayName: "sourceArtwork",
+      apiName: "sourceDesign",
+      displayName: "sourceDesign",
+      pluralDisplayName: "sourceDesign",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPlateJobContainsSeparationPlate = defineLink({
-  apiName: "plateJobContainsSeparationPlate",
+export const linkPlateJobContainsPlate = defineLink({
+  apiName: "plateJobContainsPlate",
   one: {
     object: objPlateJob,
     metadata: {
@@ -263,8 +327,8 @@ export const linkPlateJobContainsSeparationPlate = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPlateJobHasPrintFinding = defineLink({
-  apiName: "plateJobHasPrintFinding",
+export const linkPlateJobHasFinding = defineLink({
+  apiName: "plateJobHasFinding",
   one: {
     object: objPlateJob,
     metadata: {
@@ -277,17 +341,40 @@ export const linkPlateJobHasPrintFinding = defineLink({
   toMany: {
     object: objPrintFinding,
     metadata: {
-      apiName: "parentJob",
-      displayName: "parentJob",
-      pluralDisplayName: "parentJob",
+      apiName: "sourceJob",
+      displayName: "sourceJob",
+      pluralDisplayName: "sourceJob",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSeparationPlateHasRasterExport = defineLink({
-  apiName: "separationPlateHasRasterExport",
+export const linkPlateJobHasMockup = defineLink({
+  apiName: "plateJobHasMockup",
+  one: {
+    object: objPlateJob,
+    metadata: {
+      apiName: "mockups",
+      displayName: "mockups",
+      pluralDisplayName: "mockups",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGarmentMockup,
+    metadata: {
+      apiName: "sourceJob",
+      displayName: "sourceJob",
+      pluralDisplayName: "sourceJob",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPlateHasRasterExport = defineLink({
+  apiName: "plateHasRasterExport",
   one: {
     object: objSeparationPlate,
     metadata: {
@@ -309,40 +396,82 @@ export const linkSeparationPlateHasRasterExport = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkArtworkDesignHasGarmentMockup = defineLink({
-  apiName: "artworkDesignHasGarmentMockup",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "shirohanPlateEngineToRepositoryAnchor",
   one: {
-    object: objArtworkDesign,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "mockups",
-      displayName: "mockups",
-      pluralDisplayName: "mockups",
+      apiName: "shirohanPlateEngineGovernedRecords",
+      displayName: "shirohanPlateEngineGovernedRecords",
+      pluralDisplayName: "shirohanPlateEngineGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGarmentMockup,
+    object: objArtworkDesign,
     metadata: {
-      apiName: "sourceArtwork",
-      displayName: "sourceArtwork",
-      pluralDisplayName: "sourceArtwork",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "shirohanPlateEngineToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "shirohanPlateEngineDomainItems",
+      displayName: "shirohanPlateEngineDomainItems",
+      pluralDisplayName: "shirohanPlateEngineDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objArtworkDesign,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterArtworkDesign = defineCreateObjectAction({
+  objectType: objArtworkDesign,
+  apiName: "register-artwork-design",
+  displayName: "Register Artwork Design",
+  description: "Registers a new vector artwork design into the ontology for plate planning.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    designName: reqStr(),
+    sourceFormat: reqStr(),
+    registeredAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionPlanPlateJob = defineCreateObjectAction({
   objectType: objPlateJob,
   apiName: "plan-plate-job",
   displayName: "Plan Plate Job",
-  description: "Initiates a new plate job by decomposing the source artwork into white-base, knockout, and spot-color plates with choke and registration parameters.",
+  description: "Initiates deterministic plate separation planning for an artwork design with choke and print-width parameters.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     chokeMm: reqDbl(),
+    printWidthMm: reqDbl(),
     status: reqStr(),
-    findingCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -355,13 +484,13 @@ export const actionVerifyPlateJob = defineCreateObjectAction({
   objectType: objPlateJob,
   apiName: "verify-plate-job",
   displayName: "Verify Plate Job",
-  description: "Runs deterministic verification checks on a completed plate job to confirm all findings are resolved and plates are print-ready.",
+  description: "Runs validation checks on a planned plate job to confirm print-readiness.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     chokeMm: reqDbl(),
+    printWidthMm: reqDbl(),
     status: reqStr(),
-    findingCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -374,13 +503,13 @@ export const actionApproveGarmentMockup = defineCreateObjectAction({
   objectType: objGarmentMockup,
   apiName: "approve-garment-mockup",
   displayName: "Approve Garment Mockup",
-  description: "Marks a garment mockup as approved for production use.",
+  description: "Approves a generated garment mockup for production use.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     garmentType: reqStr(),
-    mockupWidthPx: reqInt(),
-    isApproved: reqBool(),
+    mockupFilePath: reqStr(),
+    generatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -393,32 +522,13 @@ export const actionExportRasterPlate = defineCreateObjectAction({
   objectType: objRasterExport,
   apiName: "export-raster-plate",
   displayName: "Export Raster Plate",
-  description: "Generates a rasterized bitmap export of a separation plate at the specified DPI for proofing or downstream processing.",
+  description: "Produces a rasterized export of a separation plate at the specified DPI and format.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    exportFormat: reqStr(),
     dpi: reqInt(),
-    outputFormat: reqStr(),
-    pixelWidth: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterArtworkDesign = defineCreateObjectAction({
-  objectType: objArtworkDesign,
-  apiName: "register-artwork-design",
-  displayName: "Register Artwork Design",
-  description: "Registers a new vector artwork source file into the ontology for plate generation.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sourceFormat: reqStr(),
-    colorCount: reqInt(),
-    printWidthMm: reqDbl(),
+    exportedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

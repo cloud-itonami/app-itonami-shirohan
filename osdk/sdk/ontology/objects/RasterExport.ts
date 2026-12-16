@@ -17,15 +17,17 @@ import type {
 
 export namespace RasterExport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dpi'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'exportedAt'
+    | 'exportFormat'
     | 'governanceStatus'
-    | 'outputFormat'
-    | 'pixelWidth'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +36,12 @@ export namespace RasterExport {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +81,27 @@ export namespace RasterExport {
     /**
      *   property status: active
      *
+     *   display name: 'ExportFormat'
+     */
+    readonly exportFormat: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputFormat'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outputFormat: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PixelWidth'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pixelWidth: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +144,8 @@ export interface RasterExport extends $ObjectTypeDefinition {
     strictProps: RasterExport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RasterExport';
-    description: 'A rasterized bitmap export of a plate or artwork for downstream raster processing or proofing.';
-    displayName: 'Raster Export (Rastera)';
+    description: 'A rasterized export of separation plates for production-ready output.';
+    displayName: 'Raster Export';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +153,10 @@ export interface RasterExport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourcePlate: $ObjectMetadata.Link<SeparationPlate, false>;
@@ -151,6 +165,12 @@ export interface RasterExport extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +210,27 @@ export interface RasterExport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExportFormat'
+       */
+      exportFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputFormat'
+       *   display name: 'OntologyVerificationState'
        */
-      outputFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PixelWidth'
+       *   display name: 'RepositoryAnchorId'
        */
-      pixelWidth: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

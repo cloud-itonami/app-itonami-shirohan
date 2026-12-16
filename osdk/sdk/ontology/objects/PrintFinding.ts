@@ -17,23 +17,32 @@ import type {
 
 export namespace PrintFinding {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'findingLabel'
     | 'governanceStatus'
-    | 'message'
-    | 'relatedPlateIndex'
+    | 'isResolved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentJob: $SingleLinkAccessor<PlateJob>;
+    readonly sourceJob: $SingleLinkAccessor<PlateJob>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +76,33 @@ export namespace PrintFinding {
     /**
      *   property status: active
      *
+     *   display name: 'FindingLabel'
+     */
+    readonly findingLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Message'
+     *   display name: 'IsResolved'
      */
-    readonly message: $PropType['string'] | undefined;
+    readonly isResolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedPlateIndex'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relatedPlateIndex: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface PrintFinding extends $ObjectTypeDefinition {
     strictProps: PrintFinding.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PrintFinding';
-    description: 'A pre-print issue or warning detected during plate generation that should be resolved before printing.';
-    displayName: 'Print Finding (Hatto)';
+    description: 'A diagnostic finding identified during plate planning that indicates a potential print issue.';
+    displayName: 'Print Finding';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface PrintFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentJob: $ObjectMetadata.Link<PlateJob, false>;
+      sourceJob: $ObjectMetadata.Link<PlateJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +211,33 @@ export interface PrintFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FindingLabel'
+       */
+      findingLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Message'
+       *   display name: 'IsResolved'
        */
-      message: $PropertyDef<'string', 'nullable', 'single'>;
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedPlateIndex'
+       *   display name: 'OntologyVerificationState'
        */
-      relatedPlateIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

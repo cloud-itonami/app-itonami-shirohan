@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ArtworkDesign } from './ArtworkDesign.js';
+import type { PlateJob } from './PlateJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace GarmentMockup {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'garmentType'
+    | 'generatedAt'
     | 'governanceStatus'
     | 'isApproved'
-    | 'mockupWidthPx'
-    | 'renderedAt'
+    | 'mockupFilePath'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceArtwork: $SingleLinkAccessor<ArtworkDesign>;
+    readonly sourceJob: $SingleLinkAccessor<PlateJob>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,6 +76,12 @@ export namespace GarmentMockup {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -79,15 +94,21 @@ export namespace GarmentMockup {
     /**
      *   property status: active
      *
-     *   display name: 'MockupWidthPx'
+     *   display name: 'MockupFilePath'
      */
-    readonly mockupWidthPx: $PropType['integer'] | undefined;
+    readonly mockupFilePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renderedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface GarmentMockup extends $ObjectTypeDefinition {
     strictProps: GarmentMockup.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GarmentMockup';
-    description: 'A visual mockup of the printed design on a garment (T-shirt, etc.) for preview purposes.';
-    displayName: 'Garment Mockup (Zasso)';
+    description: 'A visual mockup of the printed design on a garment (e.g., T-shirt) for preview purposes.';
+    displayName: 'Garment Mockup';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface GarmentMockup extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceArtwork: $ObjectMetadata.Link<ArtworkDesign, false>;
+      sourceJob: $ObjectMetadata.Link<PlateJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,6 +211,12 @@ export interface GarmentMockup extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,15 +229,21 @@ export interface GarmentMockup extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MockupWidthPx'
+       *   display name: 'MockupFilePath'
        */
-      mockupWidthPx: $PropertyDef<'integer', 'nullable', 'single'>;
+      mockupFilePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      renderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
