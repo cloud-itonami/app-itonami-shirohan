@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ArtworkDesign,
   GarmentMockup,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PlateJob,
   PrintFinding,
   RasterExport,

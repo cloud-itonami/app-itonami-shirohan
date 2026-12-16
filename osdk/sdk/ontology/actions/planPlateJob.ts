@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace planPlateJob {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chokeMm: {
       displayName: 'ChokeMm';
       multiplicity: false;
@@ -41,22 +47,40 @@ export namespace planPlateJob {
       nullable: false;
       type: 'string';
     };
-    findingCount: {
-      displayName: 'FindingCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    plannedAt: {
+      displayName: 'PlannedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    printWidthMm: {
+      displayName: 'PrintWidthMm';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     status: {
@@ -80,9 +104,11 @@ export namespace planPlateJob {
   };
 
   /**
-   * Initiates a new plate job by decomposing the source artwork into white-base, knockout, and spot-color plates with choke and registration parameters.
+   * Initiates deterministic plate separation planning for an artwork design with choke and print-width parameters.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chokeMm: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -93,11 +119,17 @@ export namespace planPlateJob {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly plannedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly printWidthMm: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace planPlateJob {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a new plate job by decomposing the source artwork into white-base, knockout, and spot-color plates with choke and registration parameters.
+     * Initiates deterministic plate separation planning for an artwork design with choke and print-width parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: planPlateJob.Params,
@@ -124,20 +156,24 @@ export namespace planPlateJob {
 }
 
 /**
- * Initiates a new plate job by decomposing the source artwork into white-base, knockout, and spot-color plates with choke and registration parameters.
+ * Initiates deterministic plate separation planning for an artwork design with choke and print-width parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} chokeMm
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} findingCount
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [plannedAt]
+ * @param {ActionParam.PrimitiveType<"double">} printWidthMm
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace planPlateJob {
 export interface planPlateJob extends ActionDefinition<planPlateJob.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'planPlateJob';
-    description: 'Initiates a new plate job by decomposing the source artwork into white-base, knockout, and spot-color plates with choke and registration parameters.';
+    description: 'Initiates deterministic plate separation planning for an artwork design with choke and print-width parameters.';
     displayName: 'Plan Plate Job';
     modifiedEntities: {
       PlateJob: {

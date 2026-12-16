@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerArtworkDesign {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    colorCount: {
-      displayName: 'ColorCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    designName: {
+      displayName: 'DesignName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,11 +53,29 @@ export namespace registerArtworkDesign {
       nullable: false;
       type: 'string';
     };
-    printWidthMm: {
-      displayName: 'PrintWidthMm';
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sourceFormat: {
       displayName: 'SourceFormat';
@@ -74,12 +98,14 @@ export namespace registerArtworkDesign {
   };
 
   /**
-   * Registers a new vector artwork source file into the ontology for plate generation.
+   * Registers a new vector artwork design into the ontology for plate planning.
    */
   export interface Params {
-    readonly colorCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly designName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -89,7 +115,13 @@ export namespace registerArtworkDesign {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly printWidthMm: ActionParam.PrimitiveType<'double'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceFormat: ActionParam.PrimitiveType<'string'>;
 
@@ -101,7 +133,7 @@ export namespace registerArtworkDesign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new vector artwork source file into the ontology for plate generation.
+     * Registers a new vector artwork design into the ontology for plate planning.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerArtworkDesign.Params,
@@ -116,19 +148,23 @@ export namespace registerArtworkDesign {
 }
 
 /**
- * Registers a new vector artwork source file into the ontology for plate generation.
+ * Registers a new vector artwork design into the ontology for plate planning.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} colorCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} designName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} printWidthMm
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceFormat
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -136,7 +172,7 @@ export namespace registerArtworkDesign {
 export interface registerArtworkDesign extends ActionDefinition<registerArtworkDesign.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerArtworkDesign';
-    description: 'Registers a new vector artwork source file into the ontology for plate generation.';
+    description: 'Registers a new vector artwork design into the ontology for plate planning.';
     displayName: 'Register Artwork Design';
     modifiedEntities: {
       ArtworkDesign: {

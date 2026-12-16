@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PlateJob } from './PlateJob.js';
-import type { GarmentMockup } from './GarmentMockup.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,35 +19,46 @@ import type {
 
 export namespace ArtworkDesign {
   export type PropertyKeys =
-    | 'colorCount'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'designName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'printWidthMm'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'sourceFormat'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly mockups: GarmentMockup.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly plateJobs: PlateJob.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ColorCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colorCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DesignName'
+     */
+    readonly designName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +86,27 @@ export namespace ArtworkDesign {
     /**
      *   property status: active
      *
-     *   display name: 'PrintWidthMm'
+     *   display name: 'IsActive'
      */
-    readonly printWidthMm: $PropType['double'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,8 +155,8 @@ export interface ArtworkDesign extends $ObjectTypeDefinition {
     strictProps: ArtworkDesign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ArtworkDesign';
-    description: 'A vector artwork source file (SVG or similar) that serves as the input for plate generation.';
-    displayName: 'Artwork Design (Zuan)';
+    description: 'A registered vector artwork design (SVG) intended for garment decoration printing.';
+    displayName: 'Artwork Design';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -134,14 +164,15 @@ export interface ArtworkDesign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      mockups: $ObjectMetadata.Link<GarmentMockup, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       plateJobs: $ObjectMetadata.Link<PlateJob, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -150,15 +181,21 @@ export interface ArtworkDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ColorCount'
+       *   display name: 'CanonicalTargetId'
        */
-      colorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DesignName'
+       */
+      designName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +223,27 @@ export interface ArtworkDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrintWidthMm'
+       *   display name: 'IsActive'
        */
-      printWidthMm: $PropertyDef<'double', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

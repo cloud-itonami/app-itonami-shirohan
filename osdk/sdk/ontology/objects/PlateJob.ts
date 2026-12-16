@@ -4,6 +4,7 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ArtworkDesign } from './ArtworkDesign.js';
 import type { SeparationPlate } from './SeparationPlate.js';
 import type { PrintFinding } from './PrintFinding.js';
+import type { GarmentMockup } from './GarmentMockup.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +20,36 @@ import type {
 
 export namespace PlateJob {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chokeMm'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'findingCount'
-    | 'generatedAt'
     | 'governanceStatus'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'plannedAt'
+    | 'printWidthMm'
+    | 'repositoryAnchorId'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly findings: PrintFinding.ObjectSet;
+    readonly mockups: GarmentMockup.ObjectSet;
     readonly plates: SeparationPlate.ObjectSet;
-    readonly sourceArtwork: $SingleLinkAccessor<ArtworkDesign>;
+    readonly sourceDesign: $SingleLinkAccessor<ArtworkDesign>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,21 +83,39 @@ export namespace PlateJob {
     /**
      *   property status: active
      *
-     *   display name: 'FindingCount'
-     */
-    readonly findingCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlannedAt'
+     */
+    readonly plannedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrintWidthMm'
+     */
+    readonly printWidthMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,8 +164,8 @@ export interface PlateJob extends $ObjectTypeDefinition {
     strictProps: PlateJob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PlateJob';
-    description: 'A planning job that orchestrates the decomposition of an artwork into separable plates.';
-    displayName: 'Plate Job (Han)';
+    description: 'A planned plate job that orchestrates the full separation plate generation pipeline for an artwork design.';
+    displayName: 'Plate Job';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,20 +173,27 @@ export interface PlateJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       findings: $ObjectMetadata.Link<PrintFinding, true>;
+      mockups: $ObjectMetadata.Link<GarmentMockup, true>;
       plates: $ObjectMetadata.Link<SeparationPlate, true>;
-      sourceArtwork: $ObjectMetadata.Link<ArtworkDesign, false>;
+      sourceDesign: $ObjectMetadata.Link<ArtworkDesign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +227,39 @@ export interface PlateJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingCount'
-       */
-      findingCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlannedAt'
+       */
+      plannedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrintWidthMm'
+       */
+      printWidthMm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

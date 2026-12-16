@@ -18,15 +18,19 @@ import type {
 
 export namespace SeparationPlate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
+    | 'inkColorHex'
     | 'isWhiteBase'
-    | 'outputFilename'
+    | 'ontologyVerificationState'
     | 'plateIndex'
     | 'plateLabel'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,6 +40,12 @@ export namespace SeparationPlate {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +73,21 @@ export namespace SeparationPlate {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InkColorHex'
+     */
+    readonly inkColorHex: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +97,9 @@ export namespace SeparationPlate {
     /**
      *   property status: active
      *
-     *   display name: 'OutputFilename'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outputFilename: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,6 +112,12 @@ export namespace SeparationPlate {
      *   display name: 'PlateLabel'
      */
     readonly plateLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +160,8 @@ export interface SeparationPlate extends $ObjectTypeDefinition {
     strictProps: SeparationPlate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeparationPlate';
-    description: 'An individual output plate (white base, knockout, or spot-color) derived from a plate job.';
-    displayName: 'Separation Plate (Han-ban)';
+    description: 'A single-color separation plate derived from an artwork design for screen printing.';
+    displayName: 'Separation Plate';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,10 +169,10 @@ export interface SeparationPlate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentJob: $ObjectMetadata.Link<PlateJob, false>;
@@ -154,6 +182,12 @@ export interface SeparationPlate extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,9 +215,21 @@ export interface SeparationPlate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InkColorHex'
+       */
+      inkColorHex: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +239,9 @@ export interface SeparationPlate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutputFilename'
+       *   display name: 'OntologyVerificationState'
        */
-      outputFilename: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +254,12 @@ export interface SeparationPlate extends $ObjectTypeDefinition {
        *   display name: 'PlateLabel'
        */
       plateLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
