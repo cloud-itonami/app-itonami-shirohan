@@ -27,7 +27,9 @@
     選ぶことは dark を捨てることと同義。dark が要るなら kotoba-ui に戻すのが正しい
     分岐であって、dark を自作しない。
   - class 語彙が `dads-*`（上流忠実）+ `dds-ext-*`（layout 補助）になる。
-  - **外部リクエストは scittle だけ**。webfont も画像も引かない。"
+  - **開いたときの外部リクエストはゼロ**。scittle も同一オリジンから読み、webfont も
+    画像も引かない。外へ出るのは、AI の切り抜き（cdn.jsdelivr.net とモデルの配布元）
+    か助言（itonami.cloud）を利用者が選んだときだけ。"
   (:require [kotoba.lang.text :as str]
             [jp-go-dds.core :as dds]
             [jp-go-dds.page :as dds-page]
@@ -428,8 +430,6 @@
    [:script (str "window.addEventListener('error',function(e){"
                  "var s=document.getElementById('status');"
                  "if(s){s.textContent='読み込みに失敗しました: '+(e.message||e);}});")]
-   ;; `crossorigin` が無いと、CDN スクリプト内で起きた例外は `window.onerror` に
-   ;; "Script error." としか渡らず、原因が読めない。
    ;; 切り抜きモデルは**必要になってから**読む（初回数十MB）。既定の経路は
    ;; これに一切触らないので、今までどおり即座に版が出る。
    [:script {:type "module"}
@@ -448,8 +448,10 @@
          "const c=document.createElement('canvas');c.width=w;c.height=h;"
          "const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(src,0,0,w,h);"
          "return {w:w,h:h,data:g.getImageData(0,0,w,h).data,ms:Math.round(performance.now()-t0)};};")]
-   [:script {:src "https://cdn.jsdelivr.net/npm/scittle@0.6.22/dist/scittle.js"
-             :crossorigin "anonymous"}]
+   ;; scittle 0.6.22 は配信側がページの隣に置く（同一オリジン）。CDN から読むと、
+   ;; 開いただけで第三者のホストに『誰がいつ開いたか』が渡る。
+   [:script {:src "./scittle.js"}]
+   [:script {:type "application/x-scittle" :src "./kotoba/lang/text.cljs"}]
    [:script {:type "application/x-scittle" :src "./shirohan/geom.cljk"}]
    [:script {:type "application/x-scittle" :src "./shirohan/curve.cljk"}]
    [:script {:type "application/x-scittle" :src "./shirohan/path.cljk"}]
